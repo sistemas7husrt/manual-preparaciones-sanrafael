@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Preparaciones · Hospital Universitario San Rafael de Tunja</title>
+<meta name="description" content="Manual interactivo de preparación de exámenes y procedimientos diagnósticos del Hospital Universitario San Rafael de Tunja: resonancia, cardiología, gastroenterología, radiología, hemodinamia y laboratorio clínico.">
+<meta name="theme-color" content="#00B4B4">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+<link rel="stylesheet" href="assets/css/style.css">
+<meta property="og:title" content="Manual de Preparaciones de Exámenes · Hospital San Rafael de Tunja">
+<meta property="og:description" content="Consulta interactiva y mnemotécnica de la preparación previa a exámenes y procedimientos diagnósticos.">
+<meta property="og:image" content="assets/img/logo.png">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="header-bar">
+    <a class="brand" href="#resonancia">
+      <img src="assets/img/logo.png" alt="Hospital Universitario San Rafael de Tunja — Alma, vida y corazón">
+      <span class="brand-text">
+        <strong>Manual de Preparaciones</strong>
+        <span>Exámenes y procedimientos diagnósticos</span>
+      </span>
+    </a>
+    <div class="header-actions">
+      <div class="search-wrap">
+        <span aria-hidden="true" id="searchIcon"></span>
+        <input id="globalSearch" type="search" placeholder="Buscar examen, procedimiento o prueba de laboratorio…" autocomplete="off" aria-label="Buscar en todo el manual">
+        <div class="search-results" id="searchResults" role="listbox"></div>
+      </div>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
+        <span class="icon-sun"></span><span class="icon-moon"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="pulse-strip" aria-hidden="true">
+  <svg viewBox="0 0 600 20" preserveAspectRatio="none"><path d="M0,10 H60 L75,10 L85,2 L95,18 L105,10 L120,10 H180 L195,10 L205,2 L215,18 L225,10 H300 H360 L375,10 L385,2 L395,18 L405,10 L420,10 H480 L495,10 L505,2 L515,18 L525,10 H600" fill="none" stroke="var(--teal)" stroke-width="1.6"/></svg>
+</div>
+
+<section class="intro">
+  <div>
+    <span class="eyebrow">Manual CE-M-03 · Apoyo diagnóstico</span>
+    <h1>Prepárese con confianza para su examen o procedimiento</h1>
+    <p class="lead">Guía interactiva basada en el manual institucional del Hospital Universitario San Rafael de Tunja. Elija una especialidad, revise los datos clave de un vistazo y active el <strong>Modo repaso</strong> para memorizar lo esencial antes de su cita.</p>
+  </div>
+  <div class="intro-stats">
+    <div><strong id="statProcedures">0</strong><span>procedimientos</span></div>
+    <div><strong id="statLabs">0</strong><span>pruebas de lab.</span></div>
+    <div><strong id="statCats">0</strong><span>especialidades</span></div>
+  </div>
+</section>
+
+<nav class="cat-nav" aria-label="Especialidades">
+  <div class="cat-nav-inner" id="catNav" role="tablist"></div>
+</nav>
+
+<main class="main" id="main">
+  <!-- Los paneles de categoría se generan dinámicamente en app.js -->
+
+  <div class="glossary">
+    <h2>Glosario rápido</h2>
+    <dl class="glossary-grid" id="glossaryList"></dl>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <img src="assets/img/logo.png" alt="" style="height:26px" aria-hidden="true">
+    <p>Contenido tomado del Manual CE-M-03 (v.1, 2025-08-19) del Hospital Universitario San Rafael de Tunja. Ante cualquier duda, confirme la preparación con el servicio que le realizará el examen. <br><a href="https://hospitalsanrafaeltunja.gov.co/" target="_blank" rel="noopener">hospitalsanrafaeltunja.gov.co</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/data/procedures.js"></script>
+<script src="assets/data/labs.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+  document.getElementById('searchIcon').innerHTML = icon('search');
+  document.querySelector('.icon-sun').innerHTML = icon('sun');
+  document.querySelector('.icon-moon').innerHTML = icon('moon');
+</script>
+</body>
+</html>

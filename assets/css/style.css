@@ -129,6 +129,8 @@ body{ overflow-x: hidden; }
 
 /* ============ Encabezado ============ */
 .site-header{
+  /* position: sticky también actúa como "positioned element": ancla el
+     panel de búsqueda móvil (position:absolute) sin perder el sticky. */
   position: sticky; top: 0; z-index: 50;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -145,7 +147,8 @@ body{ overflow-x: hidden; }
 }
 .brand img{ height: 34px; width: auto; }
 .brand-text{ display: flex; flex-direction: column; line-height: 1.15; min-width:0; }
-.brand-text strong{ font-family: var(--f-head); font-size: .95rem; font-weight: 700; color: var(--text); white-space:nowrap; }
+.brand-text strong{ font-family: var(--f-head); font-size: .95rem; font-weight: 700; color: var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; max-width: 100%; }
+.search-toggle{ display: none; }
 .brand-text span{ font-size: .72rem; color: var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
 .header-actions{ margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); min-width: 0; flex: 1; justify-content: flex-end; }
@@ -303,7 +306,7 @@ body{ overflow-x: hidden; }
 .record-chevron{ flex: none; width: 22px; height: 22px; color: var(--text-muted); transition: transform .25s ease; }
 .record[open] .record-chevron{ transform: rotate(180deg); }
 
-.fact-row{ display: flex; flex-wrap: wrap; gap: 6px; padding: 0 var(--sp-5) var(--sp-4); margin-top: -6px; }
+.fact-row{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .fact-badge{
   display: inline-flex; align-items: center; gap: 6px;
   font-size: .74rem; font-weight: 600; color: var(--text);
@@ -448,14 +451,37 @@ body{ overflow-x: hidden; }
   .intro{ grid-template-columns: 1fr; }
   .header-bar{ padding: 0 var(--sp-3); gap: var(--sp-2); }
   .brand-text span{ display:none; }
-  .search-wrap{ flex-basis: 0; }
   .main{ padding: var(--sp-5) var(--sp-3) var(--sp-7); }
   .intro{ padding: var(--sp-5) var(--sp-3); }
   .cat-nav-inner{ padding: 0 var(--sp-3); }
   .record > summary{ padding: var(--sp-3) var(--sp-4); }
-  .fact-row{ padding: 0 var(--sp-4) var(--sp-3); }
   .record-body{ padding: 0 var(--sp-4) var(--sp-4); }
   .lab-prep{ padding-left: 16px; }
+}
+
+/* Pantallas angostas: la caja de búsqueda no cabe en la fila del header,
+   así que se reemplaza por un botón compacto que abre un panel de
+   búsqueda a todo lo ancho, superpuesto (no empuja el layout ni rompe
+   la altura sticky del header). */
+@media (max-width: 640px){
+  .brand-text{ display: none; }
+  .header-actions{ flex: none; gap: 6px; }
+  .search-toggle{ display: flex; }
+  .search-wrap{
+    display: none;
+  }
+  body.mobile-search-open .search-wrap{
+    display: block;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    max-width: none;
+    padding: var(--sp-3);
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    z-index: 55;
+  }
+  body.mobile-search-open .search-results{ left: var(--sp-3); right: var(--sp-3); }
 }
 @media (max-width: 480px){
   .intro-stats{ grid-template-columns: 1fr; }

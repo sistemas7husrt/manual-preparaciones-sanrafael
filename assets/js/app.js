@@ -51,10 +51,10 @@
           ${p.sub ? `<div class="record-sub">${p.sub}</div>` : ''}
           <h3>${p.title}</h3>
           <p class="record-summary-text">${p.summary}</p>
+          <div class="fact-row">${factsHtml}</div>
         </span>
         <span class="record-chevron">${icon('chevron')}</span>
       </summary>
-      <div class="fact-row">${factsHtml}</div>
       <div class="record-body">
         ${sectionsHtml}
         ${warningHtml}

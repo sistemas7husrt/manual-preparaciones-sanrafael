@@ -27,11 +27,14 @@
       </span>
     </a>
     <div class="header-actions">
-      <div class="search-wrap">
+      <div class="search-wrap" id="searchWrap">
         <span aria-hidden="true" id="searchIcon"></span>
         <input id="globalSearch" type="search" placeholder="Buscar examen, procedimiento o prueba de laboratorio…" autocomplete="off" aria-label="Buscar en todo el manual">
         <div class="search-results" id="searchResults" role="listbox"></div>
       </div>
+      <button class="icon-btn search-toggle" id="searchToggle" type="button" aria-label="Abrir buscador" aria-expanded="false">
+        <span id="searchToggleIcon"></span>
+      </button>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar entre modo claro y oscuro">
         <span class="icon-sun"></span><span class="icon-moon"></span>
       </button>
@@ -84,6 +87,22 @@
   document.getElementById('searchIcon').innerHTML = icon('search');
   document.querySelector('.icon-sun').innerHTML = icon('sun');
   document.querySelector('.icon-moon').innerHTML = icon('moon');
+  document.getElementById('searchToggleIcon').innerHTML = icon('search');
+
+  const searchToggle = document.getElementById('searchToggle');
+  const searchWrap = document.getElementById('searchWrap');
+  searchToggle.addEventListener('click', () => {
+    const open = document.body.classList.toggle('mobile-search-open');
+    searchToggle.setAttribute('aria-expanded', String(open));
+    if (open) setTimeout(() => document.getElementById('globalSearch').focus(), 150);
+  });
+  document.addEventListener('click', (e) => {
+    if (document.body.classList.contains('mobile-search-open') &&
+        !searchWrap.contains(e.target) && e.target !== searchToggle && !searchToggle.contains(e.target)){
+      document.body.classList.remove('mobile-search-open');
+      searchToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
 </script>
 </body>
 </html>
